@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You 🫶🏼</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Quicksand',sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+background:url("bg.jpg") center center/cover no-repeat fixed;
+}
+
+body::before{
+content:"";
+position:absolute;
+inset:0;
+background:rgba(255,192,203,.15);
+backdrop-filter:blur(2px);
+}
+
+.card{
+position:relative;
+z-index:2;
+width:90%;
+max-width:650px;
+padding:40px;
+background:rgba(255,255,255,.25);
+backdrop-filter:blur(15px);
+border-radius:30px;
+border:2px solid rgba(255,255,255,.4);
+box-shadow:0 15px 40px rgba(255,105,180,.3);
+text-align:center;
+}
+
+#text{
+font-size:1.4rem;
+line-height:1.8;
+color:#8b3150;
+white-space:pre-wrap;
+font-weight:600;
+}
+
+.overlay{
+position:fixed;
+inset:0;
+background:rgba(255,192,203,.95);
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+font-size:2rem;
+font-weight:bold;
+color:#d63384;
+z-index:100;
+cursor:pointer;
+transition:.6s;
+padding:20px;
+}
+
+.overlay.hide{
+opacity:0;
+visibility:hidden;
+}
+
+.heart{
+position:absolute;
+bottom:-40px;
+font-size:25px;
+pointer-events:none;
+animation:float linear infinite;
+}
+
+@keyframes float{
+0%{
+transform:translateY(0) rotate(0deg);
+opacity:0;
+}
+20%{
+opacity:1;
+}
+100%{
+transform:translateY(-120vh) rotate(360deg);
+opacity:0;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay" id="overlay">
+🫶🏼<br><br>
+Tap anywhere to open this little surprise...
+</div>
+
+<audio id="music" loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+<div id="text"></div>
+</div>
+
+<script>
+
+const message=`heyyyy, i don't think you realise how much this meant to me🫶🏼
+
+nobody has ever made me feel this way istg..
+
+thank youu for making me feel so loved and comforted..
+
+im gonna remember this forever tbh.
+
+im so so sooooooo grateful to have youuuuu
+
+you're the besttttt<3`;
+
+let i = 0;
+
+function typeWriter(){
+if(i < message.length){
+document.getElementById("text").innerHTML += message.charAt(i);
+i++;
+setTimeout(typeWriter,45);
+}
+}
+
+document.getElementById("overlay").addEventListener("click", function(){
+
+this.classList.add("hide");
+
+const music=document.getElementById("music");
+music.volume=0.5;
+
+music.play().then(()=>{
+console.log("Music playing");
+}).catch(err=>{
+console.log(err);
+});
+
+typeWriter();
+
+});
+
+function createHeart(){
+
+const heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML=Math.random()>0.5?"💗":"🩷";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(18+Math.random()*25)+"px";
+heart.style.animationDuration=(4+Math.random()*5)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},9000);
+
+}
+
+setInterval(createHeart,250);
+
+</script>
+
+</body>
+</html>
